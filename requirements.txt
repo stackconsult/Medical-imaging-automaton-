@@ -1,0 +1,16 @@
+pandas
+numpy==1.26.4
+pydicom==3.0.1
+pylibjpeg
+pylibjpeg-libjpeg
+pylibjpeg-openjpeg
+s3fs==2025.9.0
+Pillow
+matplotlib
+pyarrow
+python-magic==0.4.27
+dicognito==0.17.0
+ff3==1.0.2
+typing_extensions>=4.7.1
+psycopg[binary,pool]
+databricks-sdk==0.60.0

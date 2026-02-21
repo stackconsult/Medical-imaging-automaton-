@@ -1,0 +1,50 @@
+name: MSA integration test push
+on:
+ workflow_dispatch:
+ push:
+    branches:
+      - main
+      - web-sync
+
+jobs:
+ run-databricks-notebook:
+   runs-on: html_publisher
+   steps:
+     - name: Checkout repo
+       uses: actions/checkout@v2
+     - name: Run a databricks notebook
+       uses: databricks/run-notebook@v0
+       with:
+         local-notebook-path: 01-dcm-demo.ipynb
+         git-commit: ${{ github.sha }}
+         databricks-host: https://adb-984752964297111.11.azuredatabricks.net
+         databricks-token: ${{ secrets.DEPLOYMENT_TARGET_TOKEN_MSA }}
+         new-cluster-json: >
+           {
+             "num_workers": 0,
+             "spark_version": "17.3.x-scala2.13",
+             "node_type_id": "Standard_DS5_v2",
+             "azure_attributes": {
+                  "availability": "ON_DEMAND_AZURE"
+                            },
+             "spark_conf": {
+                  "spark.master": "local[*, 4]",
+                  "spark.databricks.cluster.profile": "singleNode"
+              },
+              "custom_tags": {
+                  "ResourceClass": "SingleNode"
+              },
+              "data_security_mode": "USER_ISOLATION"
+           }
+         notebook-params-json: >
+           {
+            "table": "main.pixels_solacc_github_tests.object_catalog",
+            "volume": "main.pixels_solacc_github_tests.pixels_volume"
+           }
+         access-control-list-json: >
+           [
+             {
+               "group_name": "users",
+               "permission_level": "CAN_VIEW"
+             }
+           ]
