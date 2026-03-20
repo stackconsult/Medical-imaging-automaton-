@@ -1,6 +1,6 @@
 pandas
 numpy==1.26.4
-pydicom==3.0.1
+pydicom==3.0.2
 pylibjpeg
 pylibjpeg-libjpeg
 pylibjpeg-openjpeg
